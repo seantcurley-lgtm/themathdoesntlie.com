@@ -12,11 +12,64 @@
     <aside>
       <div class="brand">Covered Call Lab v3.0.1</div>
       <div class="tag">One ledger. One market database. One source of truth.</div>
-      <div class="tag" id="cclBuildId">Build CCL-20261110.1<br>Released November 10, 2026<br>Common date: November 3, 2026</div>
-      <div class="nav" id="nav"></div>
+      <nav aria-label="Reporting period" class="note">
+        <a id="ccl-current-link" href="#current" style="color:inherit">Current activity · Nov. 30</a><br>
+        <a id="ccl-archive-link" href="#archive" style="color:inherit">Historical dashboard · Nov. 3</a>
+      </nav>
+      <div id="ccl-archive-tools" hidden>
+        <div class="tag" id="cclBuildId">Historical build CCL-20261110.1<br>Common date: November 3, 2026</div>
+        <div class="nav" id="nav"></div>
+      </div>
     </aside>
 
     <main>
+      <section id="ccl-current" aria-labelledby="ccl-current-title">
+        <header class="hero">
+          <div class="label">Reconciled from brokerage activity and positions</div>
+          <h1 id="ccl-current-title">November 2026 · Covered Call Lab</h1>
+          <p>Activity through November 30, 2026. Open-call counts use the November 30 brokerage positions snapshot at 3:12 p.m. ET. This is a dated activity report, not a live quote or portfolio valuation.</p>
+        </header>
+        <div class="grid two" style="margin:16px 0">
+          <section class="card" aria-labelledby="ccl-activity-heading">
+            <h2 id="ccl-activity-heading">November activity</h2>
+            <table>
+              <thead><tr><th scope="col">Measure</th><th scope="col" class="num">Reconciled</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Opening premium after fees</th><td class="num">$2,031.03</td></tr>
+                <tr><th scope="row">Contracts opened</th><td class="num">9</td></tr>
+                <tr><th scope="row">Nov. 30 opening premium after fees</th><td class="num">$1,881.35</td></tr>
+                <tr><th scope="row">Nov. 30 contracts opened</th><td class="num">7</td></tr>
+                <tr><th scope="row">Expirations posted in November</th><td class="num">6</td></tr>
+                <tr><th scope="row">Assignments posted in November</th><td class="num">4</td></tr>
+                <tr><th scope="row">ABBV dividend paid November 16</th><td class="num">$173.00</td></tr>
+              </tbody>
+            </table>
+            <p class="small">Counts are contracts, not orders. Assignments include WMT, effective October 30 and posted November 2. The ABBV dividend was already included as a receivable in the November 3 comparison; payment moves it to cash, not new income on top of that comparison. Stock-sale proceeds, dividends and merger-related cash are not option premiums.</p>
+          </section>
+          <section class="card" aria-labelledby="ccl-open-heading">
+            <h2 id="ccl-open-heading">Open covered calls</h2>
+            <table>
+              <thead><tr><th scope="col">Expiration</th><th scope="col" class="num">Contracts open</th></tr></thead>
+              <tbody><tr><th scope="row">December 31, 2026</th><td class="num">7</td></tr></tbody>
+            </table>
+            <p class="small">All seven open call contracts are covered by shares in the reconciled snapshot. Open options still have a market value: premium received is not realized profit or total return.</p>
+          </section>
+        </div>
+        <section class="card" aria-labelledby="ccl-examples-heading">
+          <h2 id="ccl-examples-heading">November 30 execution examples</h2>
+          <table>
+            <thead><tr><th scope="col">Ticker</th><th scope="col" class="num">Net premium</th><th scope="col" class="num">Upside to strike</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">UBER</th><td class="num">1.67%</td><td class="num">5.98%</td></tr>
+              <tr><th scope="row">MCHP</th><td class="num">3.69%</td><td class="num">6.58%</td></tr>
+            </tbody>
+          </table>
+          <p class="small">Both examples met the lab's 1.5% net premium and 5% strike-distance targets, measured against their actual stock execution prices. Equities can still fall, and assignment caps further upside.</p>
+        </section>
+        <p class="note" style="margin-top:16px">The <a href="#archive" style="color:inherit">historical dashboard</a> retains the November 3 common-date benchmark comparison. It is not a November 30 portfolio or benchmark return.</p>
+      </section>
+      <section id="ccl-archive" hidden aria-label="Historical dashboard">
+      <div class="note"><strong>Historical dashboard · November 3 common date.</strong> Dated quotes and historical tables below are not the November 30 snapshot. Live-reference tools, when used, do not change the archived comparison.</div>
       <div class="topbar">
         <div>
           <h1 id="title"></h1>
@@ -24,17 +77,8 @@
         </div>
         <div class="modeToggle" id="modeToggle"></div>
       </div>
-      <details class="note" id="ccl-november-activity" open>
-        <summary><strong>November 2026 · Reconciled covered-call activity</strong></summary>
-        <p><strong>$2,031.03 net opening premium across nine contracts.</strong> November 30 accounted for $1,881.35 net across seven contracts. Fidelity History posted six expirations and four assigned contracts in November, including the October 30 WMT assignment.</p>
-        <p>At the November 30 brokerage snapshot, seven covered-call contracts were open, all expiring December 31. Assignment proceeds are stock-sale cash, not option income. Dividends and merger-related cash are tracked separately.</p>
-        <ul>
-          <li><strong>UBER:</strong> 1.67% net premium and 5.98% upside to the strike.</li>
-          <li><strong>MCHP:</strong> 3.69% net premium and 6.58% upside to the strike.</li>
-        </ul>
-        <p>Both examples met the lab's 1.5% net premium and 5% strike-distance targets at the stock fill price. Premium collected is not total return. The dashboard's November 3 common-date benchmark comparison is unchanged.</p>
-      </details>
       <section id="view"></section>
+      </section>
     </main>
   </div>
 
@@ -58,6 +102,15 @@
   <script src="fos-review-adapter.js?v=3.0.1-CCL-20261110.1"></script>
   <script src="common-period-adapter.js?v=3.0.1-CCL-20261110.1"></script>
   <script>
+    function showCclPeriod() {
+      const archive = window.location.hash === '#archive';
+      for (const id of ['ccl-archive', 'ccl-archive-tools']) document.getElementById(id).hidden = !archive;
+      document.getElementById('ccl-current').hidden = archive;
+      document.getElementById('ccl-current-link').setAttribute('aria-current', archive ? 'false' : 'page');
+      document.getElementById('ccl-archive-link').setAttribute('aria-current', archive ? 'page' : 'false');
+    }
+    showCclPeriod();
+    window.addEventListener('hashchange', showCclPeriod);
     render();
 
     // V2.7.4: proven Finnhub refresh + master-data-backed traded benchmarks.
