@@ -13,17 +13,17 @@
       <div class="brand">Covered Call Lab v3.0.1</div>
       <div class="tag">One ledger. One market database. One source of truth.</div>
       <nav aria-label="Reporting period" class="note">
-        <a id="ccl-current-link" href="#current" style="color:inherit">Current activity · Nov. 30</a><br>
-        <a id="ccl-archive-link" href="#archive" style="color:inherit">Historical dashboard · Nov. 3</a>
+        <a id="ccl-current-link" href="#current" style="color:inherit">November activity · Nov. 30</a><br>
+        <a id="ccl-archive-link" href="#archive" style="color:inherit">Lab dashboard</a>
       </nav>
-      <div id="ccl-archive-tools" hidden>
+      <div id="ccl-archive-tools">
         <div class="tag" id="cclBuildId">Historical build CCL-20261110.1<br>Common date: November 3, 2026</div>
         <div class="nav" id="nav"></div>
       </div>
     </aside>
 
     <main>
-      <section id="ccl-current" aria-labelledby="ccl-current-title">
+      <section id="ccl-current" hidden aria-labelledby="ccl-current-title">
         <header class="hero">
           <div class="label">Reconciled from brokerage activity and positions</div>
           <h1 id="ccl-current-title">November 2026 · Covered Call Lab</h1>
@@ -68,8 +68,7 @@
         </section>
         <p class="note" style="margin-top:16px">The <a href="#archive" style="color:inherit">historical dashboard</a> retains the November 3 common-date benchmark comparison. It is not a November 30 portfolio or benchmark return.</p>
       </section>
-      <section id="ccl-archive" hidden aria-label="Historical dashboard">
-      <div class="note"><strong>Historical dashboard · November 3 common date.</strong> Dated quotes and historical tables below are not the November 30 snapshot. Live-reference tools, when used, do not change the archived comparison.</div>
+      <section id="ccl-archive" aria-label="Lab dashboard">
       <div class="topbar">
         <div>
           <h1 id="title"></h1>
@@ -77,6 +76,7 @@
         </div>
         <div class="modeToggle" id="modeToggle"></div>
       </div>
+      <div class="note"><strong>Benchmark comparison as of November 3.</strong> For reconciled November 30 trades and open calls, see <a href="#current" style="color:inherit">November activity</a>.</div>
       <section id="view"></section>
       </section>
     </main>
@@ -103,8 +103,8 @@
   <script src="common-period-adapter.js?v=3.0.1-CCL-20261110.1"></script>
   <script>
     function showCclPeriod() {
-      const archive = window.location.hash === '#archive';
-      for (const id of ['ccl-archive', 'ccl-archive-tools']) document.getElementById(id).hidden = !archive;
+      const archive = window.location.hash !== '#current';
+      document.getElementById('ccl-archive').hidden = !archive;
       document.getElementById('ccl-current').hidden = archive;
       document.getElementById('ccl-current-link').setAttribute('aria-current', archive ? 'false' : 'page');
       document.getElementById('ccl-archive-link').setAttribute('aria-current', archive ? 'page' : 'false');
