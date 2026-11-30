@@ -14,6 +14,7 @@
       <div class="tag">One ledger. One market database. One source of truth.</div>
       <nav aria-label="Reporting period" class="note">
         <a href="#dashboard" style="color:inherit">Current dashboard</a><br>
+        <a href="#benchmarks" style="color:inherit">November 30 benchmark estimates</a><br>
         <a href="#current" style="color:inherit">November activity</a><br>
         <a href="#archive" style="color:inherit">Historical dashboard &amp; benchmarks</a>
       </nav>
@@ -86,8 +87,9 @@
         </div>
         <div class="grid cards"><section class="card"><div class="label">Open covered calls</div><strong>7</strong></section><section class="card"><div class="label">Stock positions</div><strong>8</strong></section><section class="card"><div class="label">Uncalled stock positions</div><strong>2</strong></section><section class="card"><div class="label">ETF reserve positions</div><strong>1</strong></section></div>
         <section class="card"><div class="label">Current holdings &amp; open calls</div><p>All seven contracts expire <strong>December 31, 2026</strong>.</p><table><thead><tr><th>Underlying</th><th class="num">Strike</th><th class="num">Contracts</th></tr></thead><tbody><tr><th scope="row">ACN</th><td class="num">$250</td><td class="num">1</td></tr><tr><th scope="row">GOOGL</th><td class="num">$320</td><td class="num">1</td></tr><tr><th scope="row">HPQ</th><td class="num">$34</td><td class="num">1</td></tr><tr><th scope="row">MCHP</th><td class="num">$66</td><td class="num">2</td></tr><tr><th scope="row">UBER</th><td class="num">$70</td><td class="num">1</td></tr><tr><th scope="row">WFC</th><td class="num">$88</td><td class="num">1</td></tr></tbody></table><p class="small">Uncalled stocks: MDT and SLB. ETF reserve: SCHD. DECK and KHC were assigned and are no longer in the strategy.</p></section>
-        <section class="card"><div class="label">Show Your Work</div><p>Strategy value includes the marked value of strategy shares, reconstructed trade-date cash and known earned dividends, less the marked liability on open calls. The return subtracts contributed capital and divides by that capital. It excludes accounts and holdings outside the Lab. Values reflect a dated brokerage snapshot, not live prices.</p><p><a href="#archive">Historical dashboard and November 3 benchmark comparison</a></p></section>
+        <section class="card"><div class="label">Show Your Work</div><p>Strategy value includes the marked value of strategy shares, reconstructed trade-date cash and known earned dividends, less the marked liability on open calls. The return subtracts contributed capital and divides by that capital. It excludes accounts and holdings outside the Lab. Values reflect a dated brokerage snapshot, not live prices.</p><p><a href="#benchmarks">Compare with benchmarks as of November 30</a></p></section>
       </div></template>
+      <template id="ccl-benchmarks-template"><div class="stack"><section class="hero"><div class="label">November 30 benchmark estimate</div><h2>Strategy vs. benchmarks</h2><p>March 31 launch through November 30, 2026. Same contribution dates and amounts across each comparison, with distributions included and not reinvested.</p></section><section class="card"><table><thead><tr><th scope="col">Strategy or benchmark</th><th scope="col" class="num">Estimated return</th></tr></thead><tbody><tr><th scope="row">SCHD</th><td class="num">+14.04%</td></tr><tr><th scope="row">Covered Call Lab</th><td class="num">+11.69%</td></tr><tr><th scope="row">SPY</th><td class="num">+7.36%</td></tr><tr><th scope="row">QQQ</th><td class="num">+6.65%</td></tr><tr><th scope="row">SPYI</th><td class="num">+6.34%</td></tr><tr><th scope="row">DIA</th><td class="num">+6.04%</td></tr><tr><th scope="row">60/40</th><td class="num">+4.29%</td></tr><tr><th scope="row">QQQI</th><td class="num">+3.53%</td></tr><tr><th scope="row">PBP</th><td class="num">+3.44%</td></tr><tr><th scope="row">JEPI</th><td class="num">+3.37%</td></tr><tr><th scope="row">XYLD</th><td class="num">+3.19%</td></tr><tr><th scope="row">JEPQ</th><td class="num">+1.70%</td></tr><tr><th scope="row">QYLD</th><td class="num">+1.07%</td></tr><tr><th scope="row">BND</th><td class="num">−0.32%</td></tr></tbody></table><p class="small">This is a provisional comparison, not a matched close. The Lab uses the Fidelity mark at 3:12 p.m. ET; ETF marks are at 4 p.m. ET. XYLD and QYLD include estimated distributions.</p><p><a href="#benchmark-history">See the November 3 historical comparison</a></p></section></div></template>
       <template id="ccl-holdings-template"><div class="stack"><section class="card"><div class="label">Current holdings &amp; open calls</div><p>All seven contracts expire <strong>December 31, 2026</strong>.</p><table><thead><tr><th>Underlying</th><th class="num">Strike</th><th class="num">Contracts</th></tr></thead><tbody><tr><th scope="row">ACN</th><td class="num">$250</td><td class="num">1</td></tr><tr><th scope="row">GOOGL</th><td class="num">$320</td><td class="num">1</td></tr><tr><th scope="row">HPQ</th><td class="num">$34</td><td class="num">1</td></tr><tr><th scope="row">MCHP</th><td class="num">$66</td><td class="num">2</td></tr><tr><th scope="row">UBER</th><td class="num">$70</td><td class="num">1</td></tr><tr><th scope="row">WFC</th><td class="num">$88</td><td class="num">1</td></tr></tbody></table><p class="small">Uncalled stocks: MDT and SLB. ETF reserve: SCHD. DECK and KHC were assigned and are no longer in the strategy.</p></section></div></template>
       </section>
     </main>
@@ -117,13 +119,21 @@
     render = function renderLab() {
       const route = window.location.hash;
       const activity = route === '#current';
-      const historical = route === '#archive' || (!route && new URLSearchParams(window.location.search).has('view'));
+      const historical = route === '#archive' || route === '#benchmark-history' || (!route && new URLSearchParams(window.location.search).has('view'));
       const byId = id => document.getElementById(id);
       byId('ccl-current').hidden = !activity;
       byId('ccl-archive').hidden = activity;
       byId('ccl-archive-tools').hidden = activity;
       byId('cclBuildId').textContent = historical ? 'Historical comparison: November 3, 2026' : 'Strategy snapshot: November 30, 2026';
       if (activity) return;
+      if (!historical && page === 'benchmarks') {
+        nav();
+        byId('title').textContent = 'Benchmark Comparison';
+        byId('sub').textContent = 'November 30, 2026 · Provisional';
+        byId('modeToggle').replaceChildren();
+        byId('view').replaceChildren(byId('ccl-benchmarks-template').content.cloneNode(true));
+        return;
+      }
       if (!historical && (page === 'dashboard' || page === 'holdings')) {
         nav();
         byId('title').textContent = page === 'dashboard' ? 'Dashboard' : 'Covered Call Holdings';
@@ -134,14 +144,18 @@
       }
       renderHistoricalLab();
       if (['positions','calls','benchmarks'].includes(page)) {
-        byId('view').insertAdjacentHTML('afterbegin','<p class="note">Historical view. For the November 30 snapshot, return to the <a href="#dashboard">current dashboard</a>.</p>');
+        byId('view').insertAdjacentHTML('afterbegin','<p class="note">Historical view. See the <a href="#benchmarks">November 30 benchmark estimates</a> or return to the <a href="#dashboard">current dashboard</a>.</p>');
       }
     };
-    window.addEventListener('hashchange', () => {
-      if (window.location.hash === '#dashboard' || window.location.hash === '#archive' || !window.location.hash) page = 'dashboard';
+    function syncLabRoute() {
+      const hash = window.location.hash;
+      const comparison = new URLSearchParams(window.location.search).get('view') === 'comparison';
+      if (hash === '#benchmarks' || hash === '#benchmark-history' || ((!hash || hash === '#archive') && comparison)) page = 'benchmarks';
+      else if (hash === '#dashboard' || hash === '#archive' || !hash) page = 'dashboard';
       render();
-    });
-    render();
+    }
+    window.addEventListener('hashchange', syncLabRoute);
+    syncLabRoute();
 
     // V2.7.4: proven Finnhub refresh + master-data-backed traded benchmarks.
   </script>
