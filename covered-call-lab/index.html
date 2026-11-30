@@ -13,11 +13,12 @@
       <div class="brand">Covered Call Lab v3.0.1</div>
       <div class="tag">One ledger. One market database. One source of truth.</div>
       <nav aria-label="Reporting period" class="note">
-        <a id="ccl-current-link" href="#current" style="color:inherit">November activity · Nov. 30</a><br>
-        <a id="ccl-archive-link" href="#archive" style="color:inherit">Lab dashboard</a>
+        <a href="#dashboard" style="color:inherit">Current dashboard</a><br>
+        <a href="#current" style="color:inherit">November activity</a><br>
+        <a href="#archive" style="color:inherit">Historical dashboard &amp; benchmarks</a>
       </nav>
       <div id="ccl-archive-tools">
-        <div class="tag" id="cclBuildId">Historical build CCL-20261110.1<br>Common date: November 3, 2026</div>
+        <div class="tag" id="cclBuildId">Strategy snapshot: November 30, 2026</div>
         <div class="nav" id="nav"></div>
       </div>
     </aside>
@@ -76,8 +77,18 @@
         </div>
         <div class="modeToggle" id="modeToggle"></div>
       </div>
-      <div class="note"><strong>Benchmark comparison as of November 3.</strong> For reconciled November 30 trades and open calls, see <a href="#current" style="color:inherit">November activity</a>.</div>
       <section id="view"></section>
+      <template id="ccl-dashboard-template"><div class="stack">
+        <section class="hero"><div class="label">Strategy Overview</div><h2>Covered Call Lab</h2><p>Dividend-paying stocks with covered calls. The strategy tracks income, share-price changes, and the cost to close open calls.</p></section>
+        <div class="grid two">
+          <section class="hero"><div class="label">2026 YTD strategy return · estimate</div><div class="value good">+11.69%</div><p class="small">March 31 launch through November 30 at 3:12 p.m. ET. Profit divided by contributed capital, not annualized or time-weighted.</p></section>
+          <section class="card"><div class="label">Income and activity</div><p><strong>$2,031.03</strong> in November opening premiums after fees. Premium received is not total return.</p><p><a href="#current">See November activity and trade examples</a></p></section>
+        </div>
+        <div class="grid cards"><section class="card"><div class="label">Open covered calls</div><strong>7</strong></section><section class="card"><div class="label">Stock positions</div><strong>8</strong></section><section class="card"><div class="label">Uncalled stock positions</div><strong>2</strong></section><section class="card"><div class="label">ETF reserve positions</div><strong>1</strong></section></div>
+        <section class="card"><div class="label">Current holdings &amp; open calls</div><p>All seven contracts expire <strong>December 31, 2026</strong>.</p><table><thead><tr><th>Underlying</th><th class="num">Strike</th><th class="num">Contracts</th></tr></thead><tbody><tr><th scope="row">ACN</th><td class="num">$250</td><td class="num">1</td></tr><tr><th scope="row">GOOGL</th><td class="num">$320</td><td class="num">1</td></tr><tr><th scope="row">HPQ</th><td class="num">$34</td><td class="num">1</td></tr><tr><th scope="row">MCHP</th><td class="num">$66</td><td class="num">2</td></tr><tr><th scope="row">UBER</th><td class="num">$70</td><td class="num">1</td></tr><tr><th scope="row">WFC</th><td class="num">$88</td><td class="num">1</td></tr></tbody></table><p class="small">Uncalled stocks: MDT and SLB. ETF reserve: SCHD. DECK and KHC were assigned and are no longer in the strategy.</p></section>
+        <section class="card"><div class="label">Show Your Work</div><p>Strategy value includes the marked value of strategy shares, reconstructed trade-date cash and known earned dividends, less the marked liability on open calls. The return subtracts contributed capital and divides by that capital. It excludes accounts and holdings outside the Lab. Values reflect a dated brokerage snapshot, not live prices.</p><p><a href="#archive">Historical dashboard and November 3 benchmark comparison</a></p></section>
+      </div></template>
+      <template id="ccl-holdings-template"><div class="stack"><section class="card"><div class="label">Current holdings &amp; open calls</div><p>All seven contracts expire <strong>December 31, 2026</strong>.</p><table><thead><tr><th>Underlying</th><th class="num">Strike</th><th class="num">Contracts</th></tr></thead><tbody><tr><th scope="row">ACN</th><td class="num">$250</td><td class="num">1</td></tr><tr><th scope="row">GOOGL</th><td class="num">$320</td><td class="num">1</td></tr><tr><th scope="row">HPQ</th><td class="num">$34</td><td class="num">1</td></tr><tr><th scope="row">MCHP</th><td class="num">$66</td><td class="num">2</td></tr><tr><th scope="row">UBER</th><td class="num">$70</td><td class="num">1</td></tr><tr><th scope="row">WFC</th><td class="num">$88</td><td class="num">1</td></tr></tbody></table><p class="small">Uncalled stocks: MDT and SLB. ETF reserve: SCHD. DECK and KHC were assigned and are no longer in the strategy.</p></section></div></template>
       </section>
     </main>
   </div>
@@ -102,15 +113,34 @@
   <script src="fos-review-adapter.js?v=3.0.1-CCL-20261110.1"></script>
   <script src="common-period-adapter.js?v=3.0.1-CCL-20261110.1"></script>
   <script>
-    function showCclPeriod() {
-      const archive = window.location.hash !== '#current';
-      document.getElementById('ccl-archive').hidden = !archive;
-      document.getElementById('ccl-current').hidden = archive;
-      document.getElementById('ccl-current-link').setAttribute('aria-current', archive ? 'false' : 'page');
-      document.getElementById('ccl-archive-link').setAttribute('aria-current', archive ? 'page' : 'false');
-    }
-    showCclPeriod();
-    window.addEventListener('hashchange', showCclPeriod);
+    const renderHistoricalLab = render;
+    render = function renderLab() {
+      const route = window.location.hash;
+      const activity = route === '#current';
+      const historical = route === '#archive' || (!route && new URLSearchParams(window.location.search).has('view'));
+      const byId = id => document.getElementById(id);
+      byId('ccl-current').hidden = !activity;
+      byId('ccl-archive').hidden = activity;
+      byId('ccl-archive-tools').hidden = activity;
+      byId('cclBuildId').textContent = historical ? 'Historical comparison: November 3, 2026' : 'Strategy snapshot: November 30, 2026';
+      if (activity) return;
+      if (!historical && (page === 'dashboard' || page === 'holdings')) {
+        nav();
+        byId('title').textContent = page === 'dashboard' ? 'Dashboard' : 'Covered Call Holdings';
+        byId('sub').textContent = 'Nov. 30, 2026 at 3:12 p.m. ET · Brokerage snapshot';
+        byId('modeToggle').replaceChildren();
+        byId('view').replaceChildren(byId(page === 'dashboard' ? 'ccl-dashboard-template' : 'ccl-holdings-template').content.cloneNode(true));
+        return;
+      }
+      renderHistoricalLab();
+      if (['positions','calls','benchmarks'].includes(page)) {
+        byId('view').insertAdjacentHTML('afterbegin','<p class="note">Historical view. For the November 30 snapshot, return to the <a href="#dashboard">current dashboard</a>.</p>');
+      }
+    };
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#dashboard' || window.location.hash === '#archive' || !window.location.hash) page = 'dashboard';
+      render();
+    });
     render();
 
     // V2.7.4: proven Finnhub refresh + master-data-backed traded benchmarks.
