@@ -89,7 +89,6 @@
         <section class="card"><div class="label">Current holdings &amp; open calls</div><p>All seven contracts expire <strong>December 31, 2026</strong>.</p><table><thead><tr><th>Underlying</th><th class="num">Strike</th><th class="num">Contracts</th></tr></thead><tbody><tr><th scope="row">ACN</th><td class="num">$250</td><td class="num">1</td></tr><tr><th scope="row">GOOGL</th><td class="num">$320</td><td class="num">1</td></tr><tr><th scope="row">HPQ</th><td class="num">$34</td><td class="num">1</td></tr><tr><th scope="row">MCHP</th><td class="num">$66</td><td class="num">2</td></tr><tr><th scope="row">UBER</th><td class="num">$70</td><td class="num">1</td></tr><tr><th scope="row">WFC</th><td class="num">$88</td><td class="num">1</td></tr></tbody></table><p class="small">Uncalled stocks: MDT and SLB. ETF reserve: SCHD. DECK and KHC were assigned and are no longer in the strategy.</p></section>
         <section class="card"><div class="label">Show Your Work</div><p>Strategy value includes the marked value of strategy shares, reconstructed trade-date cash and known earned dividends, less the marked liability on open calls. The return subtracts contributed capital and divides by that capital. It excludes accounts and holdings outside the Lab. Values reflect a dated brokerage snapshot, not live prices.</p><p><a href="#benchmarks">Compare with benchmarks as of November 30</a></p></section>
       </div></template>
-      <template id="ccl-benchmarks-template"><div class="stack"><section class="hero"><div class="label">November 30 benchmark estimate</div><h2>Strategy vs. benchmarks</h2><p>March 31 launch through November 30, 2026. Same contribution dates and amounts across each comparison, with distributions included and not reinvested.</p></section><section class="card"><table><thead><tr><th scope="col">Strategy or benchmark</th><th scope="col" class="num">Estimated return</th></tr></thead><tbody><tr><th scope="row">SCHD</th><td class="num">+14.04%</td></tr><tr><th scope="row">Covered Call Lab</th><td class="num">+11.69%</td></tr><tr><th scope="row">SPY</th><td class="num">+7.36%</td></tr><tr><th scope="row">QQQ</th><td class="num">+6.65%</td></tr><tr><th scope="row">SPYI</th><td class="num">+6.34%</td></tr><tr><th scope="row">DIA</th><td class="num">+6.04%</td></tr><tr><th scope="row">60/40</th><td class="num">+4.29%</td></tr><tr><th scope="row">QQQI</th><td class="num">+3.53%</td></tr><tr><th scope="row">PBP</th><td class="num">+3.44%</td></tr><tr><th scope="row">JEPI</th><td class="num">+3.37%</td></tr><tr><th scope="row">XYLD</th><td class="num">+3.19%</td></tr><tr><th scope="row">JEPQ</th><td class="num">+1.70%</td></tr><tr><th scope="row">QYLD</th><td class="num">+1.07%</td></tr><tr><th scope="row">BND</th><td class="num">−0.32%</td></tr></tbody></table><p class="small">This is a provisional comparison, not a matched close. The Lab uses the Fidelity mark at 3:12 p.m. ET; ETF marks are at 4 p.m. ET. XYLD and QYLD include estimated distributions.</p><p><a href="#benchmark-history">See the November 3 historical comparison</a></p></section></div></template>
       <template id="ccl-holdings-template"><div class="stack"><section class="card"><div class="label">Current holdings &amp; open calls</div><p>All seven contracts expire <strong>December 31, 2026</strong>.</p><table><thead><tr><th>Underlying</th><th class="num">Strike</th><th class="num">Contracts</th></tr></thead><tbody><tr><th scope="row">ACN</th><td class="num">$250</td><td class="num">1</td></tr><tr><th scope="row">GOOGL</th><td class="num">$320</td><td class="num">1</td></tr><tr><th scope="row">HPQ</th><td class="num">$34</td><td class="num">1</td></tr><tr><th scope="row">MCHP</th><td class="num">$66</td><td class="num">2</td></tr><tr><th scope="row">UBER</th><td class="num">$70</td><td class="num">1</td></tr><tr><th scope="row">WFC</th><td class="num">$88</td><td class="num">1</td></tr></tbody></table><p class="small">Uncalled stocks: MDT and SLB. ETF reserve: SCHD. DECK and KHC were assigned and are no longer in the strategy.</p></section></div></template>
       </section>
     </main>
@@ -113,8 +112,36 @@
   <script src="common-period-model.js?v=3.0.1-CCL-20261110.1"></script>
   <script src="common-period-data.js?v=3.0.1-CCL-20261110.1"></script>
   <script src="fos-review-adapter.js?v=3.0.1-CCL-20261110.1"></script>
+  <script>const renderOriginalBenchmarkFormat = benchmarksPageV300;</script>
   <script src="common-period-adapter.js?v=3.0.1-CCL-20261110.1"></script>
   <script>
+    const novemberBenchmarkValues = {"SCHD":[11863.98,1255.13,0,13119.12,14.036398820850263,106584.09],"SPY":[6457.21,421.63,0,6878.84,7.359805913707857,100343.81],"QQQ":[6022.84,194.66,0,6217.49,6.652219525459296,99682.46],"DIA":[4948.15,698.99,0,5647.14,6.041988753020124,99112.11],"SPYI":[-471.49,6401.18,0,5929.69,6.344294410551175,99394.66],"JEPI":[-652.37,3800.07,0,3147.7,3.3677855107083148,96612.67],"JEPQ":[-4523.86,6113.62,0,1589.75,1.7009097404901856,95054.72],"QQQI":[-4303.22,7605.66,0,3302.44,3.533343775883206,96767.41],"PBP":[-2228.92,5445.8,0,3216.88,3.441806319389645,96681.85],"XYLD":[-2435.74,5415.94,0,2980.2,3.1885765827779133,96445.17],"QYLD":[-5216.97,6218.47,0,1001.5,1.071523403036538,94466.47],"BND":[-2233.1,1936.73,0,-296.37,-0.31709324378897713,93168.6],"60/40":[2981.09,1027.67,0,4008.76,4.289046250709123,97473.73],"STRATEGY":[1935.56,11049.34,-2063,10921.9,11.685554491698868,104386.87]};
+    function renderNovemberBenchmarks() {
+      const saved = { rows: benchmarkRowsV300, notice: banner, date: DATA.commonBenchmarkDate, method: DATA.benchmarkMethodology };
+      const reference = window.CCLCommonPeriodView;
+      const cols = ['priceReturnDollars','incomeGenerated','optionMtm','totalReturnDollars','totalReturnPct','endingValue'];
+      try {
+        benchmarkRowsV300 = () => reference.rows().map(row => {
+          const vals = novemberBenchmarkValues[row.ticker];
+          if (!vals) return {...row, ...Object.fromEntries(cols.map(key => [key,null]))};
+          return {...row, ...Object.fromEntries(cols.map((key,i) => [key,vals[i]])),
+            ...(row.ticker === 'STRATEGY' ? {proxy:'Nov. 30 Fidelity snapshot',purpose:'Active covered-call portfolio'} :
+              ['XYLD','QYLD'].includes(row.ticker) ? {proxy:row.proxy + ' · estimated distributions'} : {})};
+        });
+        DATA.commonBenchmarkDate = '2026-11-30';
+        DATA.benchmarkMethodology = {...saved.method,baselineDate:reference.input.startDate,
+          marketDataSource:'Finnhub ETF closing marks and issuer distributions; estimated XYLD and QYLD distributions'};
+        banner = () => '<div class="liveHint"><b>November 30 provisional comparison:</b> CCL at 3:12 p.m. ET; ETFs at the 4 p.m. close. <a href="#benchmark-history">November 3 historical comparison</a></div>';
+        return renderOriginalBenchmarkFormat()
+          .replace(/Every comparison starts with [\s\S]*?without reinvestment\.<\/p>/,
+            'Every comparison uses the same contributions on March 31, April 10 and October 28. ETFs buy fractional shares at each contribution-date close. Distributions are included without reinvestment.</p>')
+          .replace('<div class="label">Common-period comparison</div>','<div class="label">Common-period comparison · provisional</div>')
+          .replaceAll('<th class="num">Cash income</th>','<th class="num">Income earned</th>');
+      } finally {
+        benchmarkRowsV300 = saved.rows; banner = saved.notice;
+        DATA.commonBenchmarkDate = saved.date; DATA.benchmarkMethodology = saved.method;
+      }
+    }
     const renderHistoricalLab = render;
     render = function renderLab() {
       const route = window.location.hash;
@@ -130,8 +157,8 @@
         nav();
         byId('title').textContent = 'Benchmark Comparison';
         byId('sub').textContent = 'November 30, 2026 · Provisional';
-        byId('modeToggle').replaceChildren();
-        byId('view').replaceChildren(byId('ccl-benchmarks-template').content.cloneNode(true));
+        byId('modeToggle').innerHTML = '<span class="quoteStatus stableStatus">Nov. 30 estimate</span> <a href="#benchmark-history">Nov. 3 comparison</a>';
+        byId('view').innerHTML = renderNovemberBenchmarks();
         return;
       }
       if (!historical && (page === 'dashboard' || page === 'holdings')) {
