@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -27,13 +29,54 @@ jobs:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
         run: node scripts/refresh-market.mjs
       - name: Publish changed market snapshot
+        if: github.ref == 'refs/heads/main'
+        shell: bash
         run: |
-          if git diff --quiet -- covered-call-lab/market-data.json; then
+          set -euo pipefail
+          snapshot=covered-call-lab/market-data.json
+          base=$(git rev-parse HEAD)
+          if git diff --quiet HEAD -- "$snapshot"; then
             echo "No market-data changes to publish."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add covered-call-lab/market-data.json
+          git add -- "$snapshot"
           git commit -m "Refresh shared market data"
-          git push
+          candidate=$(git rev-parse HEAD)
+          
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
+            tip=$(git rev-parse refs/remotes/origin/main)
+            git merge-base --is-ancestor "$base" "$tip"
+            if ! git diff --quiet "$base" "$tip" -- "$snapshot"; then
+              if git diff --quiet "$candidate" "$tip" -- "$snapshot"; then
+                echo "This snapshot is already on main."
+                exit 0
+              fi
+              if node --input-type=module -e '
+                import { execFileSync } from "node:child_process";
+                const [tip, candidate, file] = process.argv.slice(1);
+                const stamp = ref => Date.parse(JSON.parse(execFileSync("git", ["show", ref + ":" + file], {encoding:"utf8"})).meta.lastPriceRefresh);
+                const remote = stamp(tip), local = stamp(candidate);
+                process.exit(Number.isFinite(remote) && Number.isFinite(local) && remote >= local ? 0 : 1);
+              ' "$tip" "$candidate" "$snapshot"; then
+                echo "An equal or newer snapshot already exists on main."
+                exit 0
+              fi
+              echo "::error::Market data changed during refresh. Preserving main; run a fresh refresh."
+              exit 1
+            fi
+            if ! git diff --quiet "$base" "$tip" -- scripts/refresh-market.mjs covered-call-lab/sp500.js covered-call-lab/schd.js .github/workflows/refresh-market.yml; then
+              echo "::error::Refresh inputs changed while the job was running. Run a fresh refresh."
+              exit 1
+            fi
+            git switch --detach "$tip"
+            git cherry-pick "$candidate"
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            sleep "$((attempt * 2))"
+          done
+          echo "::error::Could not publish after four attempts. Main was not overwritten."
+          exit 1
